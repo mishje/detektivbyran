@@ -5,7 +5,7 @@ body {
 }
 
 #navbar {
-    grid-area: "header";
+    grid-area: header;
 }
 
 #navbar ul {
@@ -26,11 +26,11 @@ body {
 }
 
 #content {
-    grid-area: "content";
+    grid-area: content;
 }
 
 #footer {
-    grid-area: "footer";
+    grid-area: footer;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -39,4 +39,34 @@ body {
 
 #footer > * {
     margin: 3px;
+}
+
+.landing-page {
+    display: grid;
+    grid-template-areas:
+            "hero-text hero-intro"
+            "founder suspect"
+            "call-to-action suspect";
+    grid-template-rows: 200px 400px 150px;
+}
+
+#hero-text {
+    grid-area: hero-text;
+    text-align: center;
+}
+
+#hero-intro {
+    grid-area: hero-intro;
+}
+
+#founder {
+    grid-area: founder;
+}
+
+#suspect {
+    grid-area: suspect;
+}
+
+#call-to-action {
+    grid-area: call-to-action;
 }
