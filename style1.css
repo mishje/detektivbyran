@@ -1,11 +1,12 @@
 body {
     display: grid;
     grid-template-areas: "header" "content" "footer";
-    grid-template-rows: 100px auto 100px;
+    grid-template-rows: auto 1fr auto;
 }
 
 #navbar {
     grid-area: header;
+    margin: 0px;
 }
 
 #navbar ul {
