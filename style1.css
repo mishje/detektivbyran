@@ -151,6 +151,12 @@ body {
 .contact-page {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 200px;
+    margin: 100px;
+}
+
+.contact-page > * {
+    padding: 25px;
 }
 
 #tip-form {
@@ -159,12 +165,24 @@ body {
         "witness witness"
         "category severity"
         "name severity"
-        "email severity";
+        "email severity"
+        "submit submit";
 
     grid-template-columns: auto auto;
 }
 
-#tip-form > textarea {
+#submit-field {
+    grid-area: submit;
+}
+
+#witness-field > textarea {
+    resize: vertical;
+    width: 100%;
+    height: 100px;
+    box-sizing: border-box;
+}
+
+#witness-field {
     grid-area: witness;
 }
 
@@ -183,6 +201,7 @@ body {
 .severity-fields {
     grid-area: severity;
 
+    border: none;
     display: flex;
     flex-direction: column;
 }
