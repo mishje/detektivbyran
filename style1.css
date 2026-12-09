@@ -2,6 +2,7 @@ body {
     display: grid;
     grid-template-areas: "header" "content" "footer";
     grid-template-rows: auto 1fr auto;
+    margin: 0;
 }
 
 #navbar {
@@ -59,6 +60,7 @@ body {
 
 #hero-intro {
     grid-area: hero-intro;
+    text-align: center;
 }
 
 #founder {

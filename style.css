@@ -67,3 +67,26 @@ footer{
     grid-area: nr;
     text-align: right;
 }
+.hero-archive{
+    display: grid;
+    grid-template-areas:
+    "hero-text hero-intro";
+    padding: 30px 0;
+}
+.metoder{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0 10px;
+    border: 2px solid black;
+}
+.metoder ul{
+    display: flex;
+    gap: 30px;
+}
+#metodbox{
+    height: fit-content;
+    width: 90%;
+}
