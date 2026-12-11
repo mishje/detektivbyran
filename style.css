@@ -85,11 +85,12 @@ footer > * {
 .landing-page {
     display: grid;
     grid-template-areas:
-            "hero-text hero-intro"
-            "founder suspect"
-            "call-to-action suspect";
-    grid-template-rows: 200px 400px 150px;
-    grid-template-columns: 1fr 1fr;
+            "hero-text   hero-text    hero-intro   hero-intro          "
+            "founder-big founder-text suspect-big  suspect-big         "
+            "cta-button  cta-text     suspect-text investigation-button"
+            ".           .            .            .                   ";
+    grid-template-rows: 1fr 4fr 1fr 1fr;
+    grid-template-columns: 10fr 10fr 15fr 5fr;
 }
 
 #hero-text {
@@ -102,46 +103,38 @@ footer > * {
     text-align: center;
 }
 
-#founder {
-    grid-area: founder;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+#founder-big {
+    grid-area: founder-big;
 }
 
-#suspect {
-    grid-area: suspect;
+#founder-text {
+    grid-area: founder-text;
 }
 
-#call-to-action {
-    grid-area: call-to-action;
+#suspect-big {
+    grid-area: suspect-big;
 }
 
-#founder img {
+#suspect-text {
+    grid-area: suspect-text;
+}
+
+#cta-button {
+    grid-area: cta-button;
+}
+
+#cta-text {
+    grid-area: cta-text;
+}
+
+#founder-big img {
     width: 90%;
     height: auto;
 }
 
-#suspect {
-    display: grid;
-    gap: 10px;
-}
-
-#suspect * {
-    margin: 0px;
-}
-
-#suspect img {
-    width: 90%;
-    height: 350px;
-}
-
-#suspect-bottom {
-    display: grid;
-    grid-template-areas:
-        "suspect-name suspect-button"
-        "suspect-summary suspect-button";
-    grid-template-columns: 3fr 1fr;
+#suspect-big img {
+    height: 20vw;
+    width: auto;
 }
 
 #suspect-bottom h2 {
@@ -152,9 +145,8 @@ footer > * {
     grid-area: suspect-summary;
 }
 
-#suspect-button {
-    grid-area: suspect-button;
-    align-self: center;
+#investigation-button {
+    grid-area: investigation-button;
 
     width: 50%;
     height: 50%;
@@ -162,11 +154,6 @@ footer > * {
     background-color: red;
     text-align: center;
     color: white;
-}
-
-#call-to-action {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
 }
 
 #cta-button {
