@@ -17,7 +17,6 @@ body {
     grid-template-rows: auto 1fr auto;
     margin: 0;
     height: 100vh;
-
     background-color: var(--bg);
     color: var(--text);
 }
@@ -295,7 +294,7 @@ footer > * {
 .card .cardMain {
     grid-area: main;
     min-height: 0;
-    overflow: auto;
+    overflow: hidden;
 }
 
 .card .namn {
@@ -347,5 +346,19 @@ footer > * {
     text-align: center;
 }
 .table tr:nth-child(even){
-    background-color: rgb(227, 222, 222);
+    background-color: rgb(31, 30, 30);
+}
+.table strong, #hero-intro p strong {
+  background-image: linear-gradient(
+    90deg,
+    hsl(0, 14%, 52%),    
+    hsl(45, 14%, 50%),   
+    hsl(140, 14%, 48%),  
+    hsl(200, 18%, 52%),  
+    hsl(270, 16%, 52%),  
+    hsl(330, 14%, 52%)   
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
