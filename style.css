@@ -1,24 +1,55 @@
-*{
+/* GLOBAL */
+:root {
+    --bg: #141313;
+    --text: #f5f5f5;
+
+    --primary-accent: #f0b000;
+    --secondary-accent: #a00000;
+}
+
+* {
     box-sizing: border-box;
 }
-body{
-    display: grid;
-    height: 100vh;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: 
-    "header"
-    "content"
-    "footer";
-    margin: 0;
 
+body {
+    display: grid;
+    grid-template-areas: "header" "content" "footer";
+    grid-template-rows: auto 1fr auto;
+    margin: 0;
+    height: 100vh;
+
+    background-color: var(--bg);
+    color: var(--text);
 }
-nav{
+
+header a:hover {
+    color: var(--primary-accent);
+}
+
+header {
     grid-area: header;
+    margin: 0px;
 }
-footer{
-    grid-area: footer;
+
+header ul {
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+    font-size: 30px;
 }
-.content {
+
+header .current {
+    text-decoration: underline;
+}
+
+header a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+main {
     grid-area: content;
     min-height: 0;
     display: grid;
@@ -31,11 +62,197 @@ footer{
     grid-template-rows: auto auto 1fr;
     
 }
-.content h1{
+
+main h1{
     margin-top: 0px;
     text-align: center;
 }
-.cards{
+
+footer {
+    grid-area: footer;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+}
+
+footer > * {
+    margin: 3px;
+}
+
+
+/* BYRÅN */
+
+.landing-page {
+    display: grid;
+    grid-template-areas:
+            "hero-text hero-intro"
+            "founder suspect"
+            "call-to-action suspect";
+    grid-template-rows: 200px 400px 150px;
+    grid-template-columns: 1fr 1fr;
+}
+
+#hero-text {
+    grid-area: hero-text;
+    text-align: center;
+}
+
+#hero-intro {
+    grid-area: hero-intro;
+    text-align: center;
+}
+
+#founder {
+    grid-area: founder;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#suspect {
+    grid-area: suspect;
+}
+
+#call-to-action {
+    grid-area: call-to-action;
+}
+
+#founder img {
+    width: 90%;
+    height: auto;
+}
+
+#suspect {
+    display: grid;
+    gap: 10px;
+}
+
+#suspect * {
+    margin: 0px;
+}
+
+#suspect img {
+    width: 90%;
+    height: 350px;
+}
+
+#suspect-bottom {
+    display: grid;
+    grid-template-areas:
+        "suspect-name suspect-button"
+        "suspect-summary suspect-button";
+    grid-template-columns: 3fr 1fr;
+}
+
+#suspect-bottom h2 {
+    grid-area: suspect-name;
+}
+
+#suspect-bottom p {
+    grid-area: suspect-summary;
+}
+
+#suspect-button {
+    grid-area: suspect-button;
+    align-self: center;
+
+    width: 50%;
+    height: 50%;
+    border-radius: 10px;
+    background-color: red;
+    text-align: center;
+    color: white;
+}
+
+#call-to-action {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+}
+
+#cta-button {
+    align-self: center;
+    justify-self: center;
+
+    width: 90%;
+    height: 90%;
+    background-color: red;
+    border-radius: 10px;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ANMÄL MYSTERIUM */
+
+.contact-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 200px;
+    margin: 100px;
+}
+
+.contact-page > * {
+    padding: 25px;
+}
+
+#tip-form {
+    display: grid;
+    grid-template-areas:
+        "witness witness"
+        "category severity"
+        "name severity"
+        "email severity"
+        "submit submit";
+
+    grid-template-columns: auto auto;
+}
+
+#submit-field {
+    grid-area: submit;
+}
+
+#witness-field > textarea {
+    resize: vertical;
+    width: 100%;
+    height: 100px;
+    box-sizing: border-box;
+}
+
+#witness-field {
+    grid-area: witness;
+}
+
+#category-field {
+    grid-area: category;
+}
+
+#email-field {
+    grid-area: email;
+}
+
+#name-field {
+    grid-area: name;
+}
+
+.severity-fields {
+    grid-area: severity;
+
+    border: none;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* PÅGÅENDE UTREDNINGAR */
+
+.cards {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -46,6 +263,7 @@ footer{
     padding: 0;
     margin: 0;
 }
+
 .card {
     border: 2px solid black;
     flex: 0 1 40%;
@@ -61,10 +279,12 @@ footer{
         "image main"
         "namn nr";
 }
-.card h2{
+
+.card h2 {
     grid-area: title;
     text-align: center;
 }
+
 .card img {
     grid-area: image;
     max-width: 100%;
@@ -77,21 +297,27 @@ footer{
     min-height: 0;
     overflow: auto;
 }
-.card .namn{
+
+.card .namn {
     grid-area: namn;
 }
-.card .nr{
+
+.card .nr {
     grid-area: nr;
     text-align: right;
 }
-.hero-archive{
+
+/* ARKIVERADE FALL */
+
+.hero-archive {
     display: grid;
     grid-template-areas:
     "hero-text hero-intro";
     padding: 30px 0;
     padding-bottom: 10px;
 }
-.metoder{
+
+.metoder {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,7 +326,8 @@ footer{
     padding: 0 10px;
     border: 2px solid black;
 }
-.metoder ul{
+
+.metoder ul {
     display: flex;
     gap: 30px;
 }
